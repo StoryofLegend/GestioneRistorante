@@ -1,0 +1,17 @@
+import { NgModule } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { routes } from './admin-routing.module';
+
+import { GestionePiattiComponent } from './gestione-piatti/gestione-piatti.component';
+import { UtentiComponent } from './utenti/utenti.component';
+import { StatisticheAdminComponent } from './statistiche/statistiche.component';
+
+@NgModule({
+  imports: [
+    RouterModule.forChild(routes),
+    GestionePiattiComponent,
+    UtentiComponent,
+    StatisticheAdminComponent
+  ]
+})
+export class AdminModule {}

@@ -1,0 +1,13 @@
+<h2>Ordini in Attesa</h2>
+
+<ul>
+  <li *ngFor="let ordine of ordiniInAttesa">
+    <label>
+      <input type="checkbox" (change)="toggleSelezione(ordine.id!)" [checked]="ordiniSelezionati.has(ordine.id!)"
+>
+      Ordine #{{ ordine.id }} - Cliente: {{ ordine.id_cliente }} - Stato: {{ ordine.statoOrdine }}
+    </label>
+  </li>
+</ul>
+
+<button (click)="confermaEvasione()" [disabled]="ordiniSelezionati.size === 0">Segna come completati</button>

@@ -1,0 +1,18 @@
+<h2>Menu</h2>
+<div *ngIf="piatti.length > 0; else noData">
+  <ul>
+    <li *ngFor="let piatto of piatti">
+      {{ piatto.nomePiatto }} - €{{ piatto.prezzo }}
+      <input type="number" min="0" [(ngModel)]="quantitaMap[piatto.id]" placeholder="Qtà"
+             style="width: 60px; margin-left: 10px;" />
+    </li>
+  </ul>
+
+  <button (click)="confermaOrdine()" style="margin-top: 15px;">
+    Ordina
+  </button>
+</div>
+
+<ng-template #noData>
+  <p>Nessun piatto disponibile.</p>
+</ng-template>

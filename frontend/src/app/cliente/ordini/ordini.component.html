@@ -1,0 +1,16 @@
+<div *ngIf="ordineDetails.length > 0; else noDetails">
+  <ul>
+    <li *ngFor="let dettaglio of ordineDetails">
+      Piatto: {{ dettaglio.menu }} - Quantità: {{ dettaglio.quantita }} - Prezzo: €{{ dettaglio.prezzo }}
+    </li>
+  </ul>
+
+  <p>Totale ordine: €{{ prezzoTotale.toFixed(2) }}</p>
+
+  <!-- Bottone per lasciare recensione -->
+  <button (click)="vaiAllaRecensione()">Lascia una recensione</button>
+</div>
+
+<ng-template #noDetails>
+  <p>Nessun dettaglio ordine disponibile.</p>
+</ng-template>

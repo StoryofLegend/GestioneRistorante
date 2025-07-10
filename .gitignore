@@ -1,0 +1,20 @@
+# Java/Spring Boot
+/target/
+*.class
+*.log
+*.jar
+
+# Angular
+/node_modules/
+dist/
+
+# PostgreSQL
+
+# System files
+.DS_Store
+Thumbs.db
+
+/.metadata/
+
+.idea/
+*.zip

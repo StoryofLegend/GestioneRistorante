@@ -1,0 +1,17 @@
+
+<div class="login-container">
+  <div class="login-left">
+    <h2>Login! </h2>
+    <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+      <label for="nomeUtente">Nome utente</label>
+      <input type="nomeUtente" id="nomeUtente" name="nomeUtente" [(ngModel)]="nomeUtente" required placeholder="Inserisci il tuo nome utente">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" [(ngModel)]="password" required placeholder="******">
+      <button type="submit" class="btn btn-signin">Sign In</button>
+    </form>
+    <p>Don't have an account? <a href="#">Sign Up Now</a></p>
+    <p *ngIf="messaggio">{{messaggio}}</p>
+</div>
+
+
+  
