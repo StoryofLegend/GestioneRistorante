@@ -3,8 +3,7 @@
 <ul>
   <li *ngFor="let ordine of ordiniInAttesa">
     <label>
-      <input type="checkbox" (change)="toggleSelezione(ordine.id!)" [checked]="ordiniSelezionati.has(ordine.id!)"
->
+      <input type="checkbox" (change)="toggleSelezione(ordine.id!)" [checked]="ordiniSelezionati.has(ordine.id!)">
       Ordine #{{ ordine.id }} - Cliente: {{ ordine.id_cliente }} - Stato: {{ ordine.statoOrdine }}
     </label>
   </li>

@@ -12,4 +12,5 @@ public interface MenuRepository extends JpaRepository<Menu, Long> {
 
     List<Menu> findByDisponibileTrue(); // Trova solo i piatti disponibili
     Optional<Menu> findById(Long idMenu);
+
 }

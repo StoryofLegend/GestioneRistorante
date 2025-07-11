@@ -5,14 +5,14 @@ import { routes } from './cliente-routing.module';
 
 import { MenuComponent } from './menu/menu.component';
 import { OrdiniComponent } from './ordini/ordini.component';
-import { DashboardClienteComponent } from './dashboard/dashboard.component';
+import { RecensioneClienteComponent } from './recensione/recensione.component';
 
 @NgModule({
   imports: [
     RouterModule.forChild(routes),
     MenuComponent,
     OrdiniComponent,
-    DashboardClienteComponent
+    RecensioneClienteComponent
   ]
 })
 export class ClienteModule {}

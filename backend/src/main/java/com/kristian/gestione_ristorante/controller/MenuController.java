@@ -3,6 +3,9 @@ package com.kristian.gestione_ristorante.controller;
 import com.kristian.gestione_ristorante.model.Menu;
 import com.kristian.gestione_ristorante.service.MenuService;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ResponseEntity;
+import java.util.Optional;
+
 
 import java.util.List;
 
@@ -19,6 +22,13 @@ public class MenuController {
     @GetMapping
     public List<Menu> getAllPiatti() {
         return menuService.getAllPiatti();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Menu> getPiattoById(@PathVariable Long id) {
+        Optional<Menu> menu = menuService.getPiattoById(id);
+        return menu.map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @GetMapping("/categoria/{categoria}")

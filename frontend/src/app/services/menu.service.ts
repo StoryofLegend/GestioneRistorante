@@ -15,6 +15,10 @@ export class MenuService {
     return this.http.get<Menu[]>(this.apiUrl);
   }
 
+  getPiattoById(id: number): Observable<Menu> {
+  return this.http.get<Menu>(`${this.apiUrl}/${id}`);
+  }
+
   getPiattiPerNome(nome: string): Observable<Menu[]> {
     return this.http.get<Menu[]>(`${this.apiUrl}/categoria/${nome}`);
   }

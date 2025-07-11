@@ -3,7 +3,7 @@ package com.kristian.gestione_ristorante.controller;
 import com.kristian.gestione_ristorante.model.Recensione;
 import com.kristian.gestione_ristorante.service.RecensioneService;
 import org.springframework.web.bind.annotation.*;
-
+import com.kristian.gestione_ristorante.dto.RecensioneDTO;
 import java.util.List;
 
 @RestController
@@ -27,7 +27,8 @@ public class RecensioneController {
     }
 
     @PostMapping
-    public void aggiungiRecensione(@RequestBody Recensione recensione) {
-        recensioneService.aggiungiRecensione(recensione);
+    public void aggiungiRecensione(@RequestBody RecensioneDTO recensioneDTO) {
+        recensioneService.aggiungiRecensione(recensioneDTO);
     }
+
 }

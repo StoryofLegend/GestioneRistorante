@@ -1,0 +1,13 @@
+<h2>Lascia una recensione</h2>
+
+<form (ngSubmit)="inviaRecensione()" #formRec="ngForm">
+  <label for="commento">Commento:</label><br>
+  <textarea id="commento" name="commento" [(ngModel)]="commento" required></textarea><br><br>
+
+  <label for="valutazione">Voto (1-5):</label><br>
+  <select id="valutazione" name="valutazione" [(ngModel)]="valutazione" required>
+    <option *ngFor="let n of [1,2,3,4,5]" [value]="n">{{n}}</option>
+  </select><br><br>
+
+  <button type="submit">Invia Recensione</button>
+</form>
