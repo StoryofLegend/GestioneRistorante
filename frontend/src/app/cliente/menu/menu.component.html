@@ -1,12 +1,33 @@
 <h2>Menu</h2>
+
 <div *ngIf="piatti.length > 0; else noData">
   <ul>
     <li *ngFor="let piatto of piatti">
       {{ piatto.nomePiatto }} - €{{ piatto.prezzo }}
-      [value]="getQuantita(piatto)"
-        (input)="setQuantita(piatto, $event.target.valueAsNumber)"
+      <input
+        type="number"
+        [value]="getQuantita(piatto)"
+        #inputQuantita
+        (input)="setQuantita(piatto, inputQuantita.valueAsNumber)"
         placeholder="Qtà"
         style="width: 60px; margin-left: 10px;" />
+
+      <button (click)="toggleRecensione(piatto.id!)" style="margin-left: 10px;">
+        Leggi recensione
+      </button>
+
+      <div *ngIf="recensioniAperte.get(piatto.id!)" style="margin-top: 5px; font-style: italic; color: gray;">
+        <ng-container *ngIf="recensioniMap.get(piatto.id!)?.length; else noRecensioni">
+          <ul>
+            <li *ngFor="let recensione of recensioniMap.get(piatto.id!)">
+              {{ recensione.commento }} - <strong>{{ recensione.id_cliente }}</strong>
+            </li>
+          </ul>
+        </ng-container>
+        <ng-template #noRecensioni>
+          <p>Nessuna recensione disponibile per questo piatto.</p>
+        </ng-template>
+      </div>
     </li>
   </ul>
 

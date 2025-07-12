@@ -2,10 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MenuService } from '../../services/menu.service';
 import { Menu } from '../../models/menu.model';
-import { Ordine } from '../../models/ordine.model';
+import { Recensione } from '../../models/recensione.model';
 import { OrdineService } from '../../services/ordine.service';
 import { DettaglioOrdineService } from '../../services/dettaglio-ordine.service';
 import { UtenteService } from '../../services/utente.service';
+import { RecensioneService } from '../../services/recensione.service';
 import { AuthService } from '../../services/auth.service';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -20,14 +21,16 @@ import { Router } from '@angular/router';
 export class MenuComponent implements OnInit {
   piatti: Menu[] = [];
   quantitaMap: { [piattoId: number]: number } = {};
-
+  recensioniAperte = new Map<number, boolean>();
+  recensioniMap = new Map<number, Recensione[]>();
   constructor(
     private menuService: MenuService, 
     private ordineService : OrdineService, 
     private utenteService: UtenteService, 
     private authService: AuthService, 
     private dettaglioOrdineService: DettaglioOrdineService,
-    private router: Router
+    private router: Router,
+    private recensioneService: RecensioneService
   ) {}
 
   ngOnInit(): void {
@@ -124,6 +127,33 @@ export class MenuComponent implements OnInit {
   setQuantita(piatto: any, value: number): void {
     if (piatto?.id !== undefined) {
       this.quantitaMap[piatto.id] = value;
+    }
+  }
+
+  toggleRecensione(piattoId: number) {
+    if (piattoId === undefined) return;
+    const aperto = this.recensioniAperte.get(piattoId) || false;
+
+    if (aperto) {
+      // se già aperto, chiudo
+      this.recensioniAperte.set(piattoId, false);
+    } else {
+      // apro e carico recensioni se non già caricate
+      if (!this.recensioniMap.has(piattoId)) {
+        this.recensioneService.getRecensioniByPiatto(piattoId).subscribe({
+          next: (recensioni) => {
+            this.recensioniMap.set(piattoId, recensioni);
+            this.recensioniAperte.set(piattoId, true);
+          },
+          error: (err) => {
+            console.error('Errore caricamento recensioni', err);
+            this.recensioniMap.set(piattoId, []);
+            this.recensioniAperte.set(piattoId, true);
+          }
+        });
+      } else {
+        this.recensioniAperte.set(piattoId, true);
+      }
     }
   }
 }

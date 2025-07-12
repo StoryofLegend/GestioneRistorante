@@ -35,7 +35,7 @@ export class LoginComponent {
         this.authService.setUtenteId(Number(id));
         switch (ruolo) {
         case 'Amministratore':
-          this.router.navigate(['/admin/gestione-piatti']);
+          this.router.navigate(['/admin/']);
           break;
         case 'Cuoco':
           this.router.navigate(['/cuoco/ordini']);
