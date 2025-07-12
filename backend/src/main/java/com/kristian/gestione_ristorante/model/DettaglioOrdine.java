@@ -28,6 +28,13 @@ public class DettaglioOrdine {
     @Column(nullable = false)
     private double prezzo;
 
+    public int getQuantita(){
+        return quantita;
+    }
+
+    public double getPrezzo(){
+        return prezzo;
+    }
     public void setOrdine(Ordine ordine){
         this.ordine = ordine;
     }

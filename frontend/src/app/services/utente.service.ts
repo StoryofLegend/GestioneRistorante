@@ -27,4 +27,13 @@ export class UtenteService {
     return this.http.post(`${this.apiUrl}/login`, utente, { responseType: 'text' });
   }
 
+  getTuttiGliUtenti(): Observable<Utente[]> {
+    return this.http.get<Utente[]>(this.apiUrl);
+  }
+
+  rimuoviUtente(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
+
 }

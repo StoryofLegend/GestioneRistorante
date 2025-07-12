@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { DettaglioOrdineService } from '../../services/dettaglio-ordine.service';
@@ -7,6 +7,9 @@ import { DettaglioOrdine } from '../../models/dettaglio-ordine.model';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { Menu } from '../../models/menu.model';
+import { OrdineService } from '../../services/ordine.service';
+import { Ordine } from '../../models/ordine.model';
+
 @Component({
   selector: 'app-ordini',
   standalone: true,
@@ -17,16 +20,19 @@ import { Menu } from '../../models/menu.model';
 
 export class OrdiniComponent implements OnInit {
   ordineId!: number;
+  ordine!: Ordine;
   ordineDetails: DettaglioOrdine[] = [];
-  menuMap: Map<number, Menu> = new Map();
-  menuMapLoaded: boolean = false;
+  menuMap: Map<number | undefined, Menu> = new Map();
 
+  menuMapLoaded: boolean = false;
+  eventSource: EventSource | null = null;
   constructor(
     private route: ActivatedRoute,
     private dettaglioOrdineService: DettaglioOrdineService,
     private router: Router,
     private authService: AuthService,
-    private menuService: MenuService
+    private menuService: MenuService,
+    private ordineService: OrdineService
   ) {}
 
    ngOnInit(): void {
@@ -45,7 +51,21 @@ export class OrdiniComponent implements OnInit {
         console.error('Errore nel caricamento dei menu:', err);
       }
     });
+
+    this.ordineService.getOrdineById(this.ordineId).subscribe({
+      next: (ordineData: Ordine) => {
+        this.ordine = ordineData;
+      },
+      error: (err) => {
+        console.error('Errore nel caricamento dell\'ordine:', err);
+      }
+    });
+
+   
   }
+ 
+
+
 
   private loadDettagliOrdine(): void {
     this.dettaglioOrdineService.getDettagliByOrdineId(this.ordineId).subscribe({
@@ -73,6 +93,15 @@ export class OrdiniComponent implements OnInit {
   get prezzoTotale(): number {
     return this.ordineDetails.reduce((total, d) => total + d.prezzo * d.quantita, 0);
   }
+
+  getStatoLeggibile(stato: string): string {
+    switch(stato) {
+      case 'IN_ATTESA': return 'In attesa';
+      case 'COMPLETATO': return 'Completato';
+      default: return stato;
+    }
+  }
+
 
   vaiAllaRecensione(menu: number | any) {
     const id_menu = typeof menu === 'number' ? menu : menu.id;

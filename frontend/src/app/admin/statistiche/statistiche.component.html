@@ -1,0 +1,19 @@
+<h2>Statistiche Utenti</h2>
+
+<div>
+  <p><strong>Totale utenti:</strong> {{ totaleUtenti }}</p>
+
+  <div *ngFor="let ruolo of utentiPerRuolo | keyvalue">
+    <p><strong>{{ ruolo.key | titlecase }}:</strong> {{ ruolo.value }}</p>
+  </div>
+
+  <div *ngIf="utentePiuRecente">
+    <p><strong>Utente più recente:</strong> {{ utentePiuRecente.nomeUtente }} ({{ utentePiuRecente.dataCreazione | date:'short' }})</p>
+  </div>
+
+  <hr />
+    <h3>Statistiche ordini del mese corrente</h3>
+    <p><strong>Totale piatti ordinati:</strong> {{ piattiTotaliMese }}</p>
+    <p><strong>Guadagno totale:</strong> {{ guadagnoTotaleMese | currency:'EUR' }}</p>
+
+</div>

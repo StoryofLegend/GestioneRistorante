@@ -1,0 +1,22 @@
+<h2>Gestione Utenti</h2>
+
+<!-- Form Aggiunta -->
+<form (ngSubmit)="aggiungiUtente()" #formUtente="ngForm">
+  <input type="text" [(ngModel)]="nuovoUtente.nomeUtente" name="nome" required placeholder="Nome utente" />
+  <input type="email" [(ngModel)]="nuovoUtente.email" name="email" required placeholder="Email" />
+  <input type="password" [(ngModel)]="nuovoUtente.password" name="password" required placeholder="Password" />
+  <input type="text" [(ngModel)]="nuovoUtente.ruolo" name="ruolo" required placeholder="Ruolo" />
+  <button type="submit" [disabled]="formUtente.invalid">Aggiungi</button>
+</form>
+
+<!-- Lista Utenti -->
+<ul *ngIf="utenti.length > 0; else nessunUtente">
+  <li *ngFor="let utente of utenti">
+    {{ utente.nomeUtente }} ({{ utente.email }}) - Ruolo: {{ utente.ruolo }}
+    <button *ngIf="utente.ruolo !== 'Amministratore'" (click)="rimuoviUtente(utente.id)">Elimina</button>
+  </li>
+</ul>
+
+<ng-template #nessunUtente>
+  <p>Nessun utente presente.</p>
+</ng-template>

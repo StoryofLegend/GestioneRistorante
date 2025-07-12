@@ -1,1 +1,44 @@
-<h2> Ciao gestione piatti</h2>
+<h2>Gestione Piatti</h2>
+
+<!-- Form aggiunta nuovo piatto -->
+<form (ngSubmit)="aggiungi()" #piattoForm="ngForm">
+  <label>
+    Nome:
+    <input type="text" [(ngModel)]="nuovoPiatto.nomePiatto" name="nomePiatto" required />
+  </label>
+  <br />
+  <label>
+    Descrizione:
+    <input type="text" [(ngModel)]="nuovoPiatto.descrizione" name="descrizione" required />
+  </label>
+  <br />
+  <label>
+    Prezzo:
+    <input type="number" min="0" [(ngModel)]="nuovoPiatto.prezzo" name="prezzo" required />
+  </label>
+  <br />
+  <label>
+    Disponibile:
+    <input type="checkbox" [(ngModel)]="nuovoPiatto.disponibile" name="disponibile" />
+  </label>
+  <br />
+  <button type="submit">Aggiungi</button>
+</form>
+
+<hr />
+
+<!-- Lista piatti con rimozione -->
+<h3>Lista Piatti</h3>
+<ul *ngIf="piatti.length > 0; else noPiatti">
+  <li *ngFor="let piatto of piatti">
+    <strong>{{ piatto.nomePiatto }}</strong> - €{{ piatto.prezzo }} <br />
+    <em>{{ piatto.descrizione }}</em>
+    <button (click)="rimuovi(piatto.id)" style="margin-left: 10px; color: red;">
+      Rimuovi
+    </button>
+  </li>
+</ul>
+
+<ng-template #noPiatti>
+  <p>Nessun piatto presente.</p>
+</ng-template>

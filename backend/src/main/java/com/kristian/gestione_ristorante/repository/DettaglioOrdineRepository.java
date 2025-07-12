@@ -9,4 +9,5 @@ import java.util.List;
 public interface DettaglioOrdineRepository extends JpaRepository<DettaglioOrdine, Long> {
     List<DettaglioOrdine> findByOrdineId(Long ordineId);
     
+    
 }

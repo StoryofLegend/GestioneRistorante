@@ -5,6 +5,8 @@ import java.sql.Timestamp;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+import java.util.List;
+import java.util.ArrayList;
 
 
 @Data
@@ -33,7 +35,10 @@ public class Ordine {
     @Column(name = "data_aggiornamento", nullable = false)
     @UpdateTimestamp
     private Timestamp dataAggiornamento;
-    
+    /* 
+    @OneToMany(mappedBy = "ordine", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<DettaglioOrdine> dettagliOrdine = new ArrayList<>();
+    */
     public void setStato(String nuovoStato) {
         this.statoOrdine = nuovoStato;
     }
@@ -41,4 +46,6 @@ public class Ordine {
     public Long getId(){
         return id;
     }
+
+
 }

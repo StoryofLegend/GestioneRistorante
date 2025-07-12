@@ -1,3 +1,9 @@
+<div *ngIf="ordine">
+  <p><strong>Stato Ordine:</strong> {{ getStatoLeggibile(ordine.statoOrdine) }}</p>
+
+  <p><strong>Data Ordine:</strong> {{ ordine.dataCreazione | date:'dd/MM/yyyy HH:mm' }}</p>
+</div>
+
 <table>
   <thead>
     <tr>
@@ -15,7 +21,9 @@
       <td>{{ d.prezzo | currency:'EUR' }}</td>
       <td>{{ d.prezzo * d.quantita | currency:'EUR' }}</td>
       <td>
-        <button (click)="vaiAllaRecensione(d.menu)">Recensisci</button>
+        <button [disabled]="getStatoLeggibile(ordine.statoOrdine) !== 'Completato'" (click)="vaiAllaRecensione(d.menu)">
+  Recensisci
+</button>
       </td>
     </tr>
   </tbody>

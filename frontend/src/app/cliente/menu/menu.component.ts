@@ -43,17 +43,17 @@ export class MenuComponent implements OnInit {
   }
 
   private inizializzaQuantita(): void {
-    this.piatti.forEach(p => {
-      this.quantitaMap[p.id] = 0;
+    this.piatti.filter(p => p.id !== undefined).forEach(p => {
+      this.quantitaMap[p.id!] = 0;
     });
   }
 
-   private getDettagliOrdine() {
+  private getDettagliOrdine() {
     return this.piatti
-      .filter(p => this.quantitaMap[p.id] > 0)
+      .filter(p => p.id !== undefined && this.quantitaMap[p.id] > 0) // filtro solo quelli con id definito
       .map(p => ({
-        id_menu: p.id,
-        quantita: this.quantitaMap[p.id],
+        id_menu: p.id!,  // uso l'operatore ! perché ora so che p.id non è undefined
+        quantita: this.quantitaMap[p.id!],
         prezzo: p.prezzo
       }));
   }
@@ -77,7 +77,9 @@ export class MenuComponent implements OnInit {
   }
 
   private resetQuantita(): void {
-    this.piatti.forEach(p => this.quantitaMap[p.id] = 0);
+    this.piatti.filter(p => p.id !== undefined).forEach(p => {
+      this.quantitaMap[p.id!] = 0;
+    });
   }
 
   confermaOrdine(): void {
@@ -113,6 +115,16 @@ export class MenuComponent implements OnInit {
         alert("Errore durante l'invio dell'ordine.");
       }
     });
+  }
+
+  getQuantita(piatto: any): number {
+    return piatto?.id !== undefined ? this.quantitaMap[piatto.id] ?? 0 : 0;
+  }
+
+  setQuantita(piatto: any, value: number): void {
+    if (piatto?.id !== undefined) {
+      this.quantitaMap[piatto.id] = value;
+    }
   }
 }
 

@@ -37,4 +37,16 @@ public class UtenteService {
     public Optional<Utente> getRuolobyNomePassword(String nomeUtente, String password) {
         return utenteRepository.findByNomeUtenteAndPassword(nomeUtente, password);
     }
+
+    public List<Utente> getAllUtenti() {
+        return utenteRepository.findAll();
+    }
+
+    public boolean eliminaUtente(Long id) {
+        if (utenteRepository.existsById(id)) {
+            utenteRepository.deleteById(id);
+            return true;
+        }
+        return false;
+    }
 }

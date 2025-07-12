@@ -6,6 +6,8 @@ import org.springframework.stereotype.Repository;
 import org.springframework.data.jpa.repository.Query;
 import java.util.List;
 import java.util.Optional;
+import java.time.LocalDate;
+import java.sql.Timestamp;
 
 public interface OrdineRepository extends JpaRepository<Ordine, Long> {
     
@@ -19,5 +21,8 @@ public interface OrdineRepository extends JpaRepository<Ordine, Long> {
     Optional<Ordine> findUltimoOrdineByClienteId(Long clienteId);
 
     Optional<Ordine> findById(Long id);
+
+    List<Ordine> findByDataCreazioneBetween(Timestamp start, Timestamp end);
+
 
 }

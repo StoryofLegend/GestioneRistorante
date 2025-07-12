@@ -40,12 +40,12 @@ public class UtenteController {
     public List<Utente> getUtentiByRuolo(@PathVariable String ruolo) {
         return utenteService.getUtentiByRuolo(ruolo);
     }
-
+    /* 
     @PostMapping
     public void registraUtente(@RequestBody Utente utente) {
         utenteService.registraUtente(utente);
     }
-
+    */
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Utente utente) {
     boolean autenticato = utenteService.checkUtente(utente.getNomeUtente(), utente.getPassword());
@@ -63,4 +63,24 @@ public class UtenteController {
 
 
     }   
+    @GetMapping
+    public List<Utente> getAllUtenti() {
+        return utenteService.getAllUtenti(); 
+    }
+
+    @PostMapping
+    public ResponseEntity<Void> registraUtente(@RequestBody Utente utente) {
+        utenteService.registraUtente(utente);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> eliminaUtente(@PathVariable Long id) {
+        boolean eliminato = utenteService.eliminaUtente(id);
+        if (eliminato) {
+            return ResponseEntity.ok().build();
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Utente non trovato");
+        }
+    }
 }
