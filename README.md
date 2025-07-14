@@ -169,28 +169,48 @@ Il database è progettato secondo un modello relazionale, con vincoli di **integ
 
 **Struttura dei pacchetti (Spring Boot)**
 
+Il backend dell’applicazione è sviluppato utilizzando **Spring Boot** e segue una suddivisione modulare e ben organizzata in package che riflettono le diverse responsabilità dell’applicazione.
+ Il package principale `com.kristian.gestione_ristorante` contiene al suo interno i seguenti sottopacchetti:
+
+- **controller**: ospita tutti i controller REST, responsabili della gestione delle richieste HTTP in entrata. Ogni controller (ad esempio `MenuController`, `OrdineController`, `UtenteController`, ecc.) espone endpoint per l’accesso alle rispettive funzionalità.
+- **service**: contiene la logica di business. I service, come `MenuService` o `OrdineService`, fungono da intermediari tra i controller e il livello di persistenza, delegando le operazioni più complesse.
+- **repository**: implementa l’accesso al database tramite l’interfaccia `JpaRepository` di Spring Data. Ogni entità ha il proprio repository dedicato, facilitando le operazioni CRUD.
+- **model**: include le entità JPA che mappano le tabelle del database (`Ordine`, `Utente`, `Menu`, ecc.), rappresentando il dominio dell’applicazione.
+- **dto**: definisce oggetti intermedi per il trasferimento dei dati tra frontend e backend, separando il modello interno dall’interfaccia pubblica esposta tramite API.
+- **GestioneRistoranteApplication.java**: rappresenta il punto di avvio dell’applicazione Spring Boot.
+
 **Routing e componenti (Angular)**
+
+Il frontend è sviluppato in **Angular** e suddiviso in tre moduli principali: `admin`, `cliente` e `cuoco`, ognuno con un proprio routing dedicato. Questo approccio modulare consente di separare le funzionalità in base al ruolo dell’utente.
+
+- Il modulo `admin` include componenti per la gestione dei piatti (`gestione-piatti`), la visualizzazione delle statistiche (`statistiche`), la gestione utenti e la dashboard amministrativa.
+- Il modulo `cliente` consente al cliente di consultare il menu, ordinare i piatti e lasciare recensioni tramite componenti dedicati.
+- Il modulo `cuoco` fornisce un’interfaccia semplice e funzionale per la visualizzazione e gestione degli ordini in preparazione.
+- La componente `login` gestisce l'autenticazione degli utenti.
+- I file `app.routes.ts` e i `routing.module.ts` per ogni modulo gestiscono in modo chiaro e modulare la navigazione tra le pagine, con percorsi protetti in base al ruolo dell’utente.
+
+L’interfaccia è **reattiva e responsive**, progettata per adattarsi a diversi dispositivi e ruoli, grazie all’uso mirato di `SCSS` e a un design strutturato per migliorare l’esperienza utente.
 
 **Gestione degli ordini**
 
+La gestione degli ordini è una delle funzionalità chiave del sistema. L’utente cliente può creare un ordine selezionando piatti dal menu. Ogni ordine può contenere uno o più elementi, rappresentati tramite l’entità `DettaglioOrdine`, che funge da tabella ponte tra `Ordine` e `Menu`.
+ Il backend espone endpoint REST per creare, leggere e aggiornare gli ordini (`OrdineController`, `DettaglioOrdineController`) e calcola automaticamente il totale in base ai piatti selezionati.
+ Nel frontend, il componente `ordini.component.ts` per cliente consente l’interazione con il carrello e la conferma dell’ordine, mentre il modulo `cuoco` visualizza gli ordini in preparazione, aggiornandone lo stato.
+
 **Gestione delle recensioni**
+
+Dopo aver completato un ordine, il cliente può lasciare una recensione. Il backend gestisce questa funzionalità tramite il `RecensioneController` e il `RecensioneService`, mentre nel frontend è presente un componente dedicato (`recensione.component.ts`) all’interno del modulo `cliente`.
+ Ogni recensione è associata a un utente e a un piatto, consentendo così agli amministratori di raccogliere feedback utili per il miglioramento dell’offerta culinaria.
 
 **Operazioni CRUD per l’amministratore**
 
-**Gestione utenti e ruoli**
+L’amministratore ha accesso a un pannello di gestione completo, accessibile nel modulo `admin`. Attraverso componenti come `gestione-piatti.component.ts` e `utenti.component.ts`, è possibile:
 
-- Registrazione/Login
-- Middleware per la protezione dei percorsi
+- Aggiungere, modificare e rimuovere piatti dal menu;
+- Gestire gli utenti registrati e modificarne ruoli o autorizzazioni;
+- Visualizzare statistiche aggregate relative agli ordini e alle recensioni nella dashboard (`statistiche.component.ts`).
 
-## Istruzioni avvio progetto
+Dal lato backend, le operazioni CRUD sono gestite da controller come `MenuController` e `UtenteController`, con l’ausilio dei rispettivi service e repository.
 
-## Considerazioni finali
 
-**Codice di esempio**
-
-**Screenshot interfaccia**
-
-**Diagrammi aggiuntivi**
-
-**Link al repository Git**
 
