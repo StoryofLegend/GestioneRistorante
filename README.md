@@ -146,10 +146,6 @@ Ad esempio, quando il cuoco aggiorna lo stato di un ordine, il client riceve la 
 
 La comunicazione client-server avviene tramite **API REST**, usando i principali metodi HTTP. Le risposte sono tutte nel formato **JSON**.
 
-## Dettagli implementativi
-
-
-
 ---
 
 ## Modellazione del dominio
