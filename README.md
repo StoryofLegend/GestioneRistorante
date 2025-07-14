@@ -10,41 +10,6 @@ Il progetto consiste nello sviluppo di un'applicazione per la gestione digitale 
 
 Il sistema è suddiviso in tre moduli principali, ognuno associato a un tipo di utente:
 
-- **Cliente**:
-   Può visualizzare il menu diviso per categorie, personalizzare il proprio ordine, selezionare quantità, inviarlo e infine lasciare una recensione sui piatti ordinati.
-- **Cuoco**:
-   Visualizza gli ordini ricevuti, organizza la preparazione dei piatti, aggiorna lo stato di ogni ordine (in preparazione, pronto, servito).
-- **Amministratore**:
-   Ha accesso a funzionalità CRUD per la gestione del menu (aggiunta, modifica, eliminazione di piatti) e strumenti per la gestione degli utenti del sistema.
-
-Il sistema è stato progettato con una **struttura modulare**, seguendo l’architettura **Model-View-Controller (MVC)**.
-
-### Tecnologie utilizzate
-
-L’architettura del sistema segue il modello **client-server** ed è strutturata su tre livelli principali: **presentazione (frontend)**, **logica applicativa (backend)** e **persistenza dei dati (database)**. È stato adottato un approccio **MVC (Model-View-Controller)** nel backend, separando in modo netto i dati, la logica e le API esposte.
-
-#### Frontend
-
-Il livello di presentazione è stato realizzato utilizzando **Angular**. Il framework gestisce il routing lato client, la comunicazione con le API REST e l’aggiornamento dinamico dell’interfaccia attraverso un sistema di componenti e binding. Ogni tipologia di utente (cliente, cuoco, amministratore) ha accesso a viste e funzionalità diverse, gestite tramite **guardie di routing** e controllo dei ruoli.
-
-#### Backend
-
-La logica applicativa è stata implementata con **Spring Boot**. Il progetto è suddiviso in pacchetti per controller, servizi e repository, seguendo la struttura tipica dei progetti MVC:
-
-- I **controller** espongono le API REST e si occupano della gestione delle richieste HTTP.
-- I **servizi** contengono la logica applicativa, come la validazione degli ordini, l’aggiornamento degli stati e il filtraggio delle recensioni.
-- I **repository**, basati su JPA, si occupano dell’accesso ai dati tramite interfacce con query dichiarative.
-
-#### Database
-
-Per la persistenza dei dati è stato utilizzato **PostgreSQL**, strutturato in tabelle relazionali: *utenti*, *menu*, *ordini*, *dettagli ordini*, *recensioni*. Le entità sono modellate in Java tramite **JPA**. Le operazioni CRUD interagiscono direttamente con queste entità attraverso le API.
-
-
-
----
-
-## Analisi dei requisiti
-
 ### Requisiti funzionali
 
 - Cliente: visualizzazione menu, invio ordine, recensioni
@@ -61,19 +26,67 @@ Per la persistenza dei dati è stato utilizzato **PostgreSQL**, strutturato in t
   - Deve poter consultare e gestire l’elenco degli utenti (clienti e cuochi).
   - Deve poter accedere a statistiche di base (es. numero di ordini giornalieri, piatti più richiesti).
 
----
+### Architettura e tecnologie
 
-## Descrizione del problema 
+L’architettura del sistema segue il modello **client-server** ed è strutturata su tre livelli principali: **presentazione (frontend)**, **logica applicativa (backend)** e **persistenza dei dati (database)**. È stato adottato un approccio **MVC (Model-View-Controller)** nel backend, separando in modo netto i dati, la logica e le API esposte.
 
-### **Vista d’insieme dell’architettura**
+#### Frontend
 
-L’applicazione è strutturata secondo un’**architettura a tre livelli**:
+Il livello di presentazione è stato realizzato utilizzando **Angular**. Il framework gestisce il routing lato client, la comunicazione con le API REST e l’aggiornamento dinamico dell’interfaccia attraverso un sistema di componenti e binding. Ogni tipologia di utente (cliente, cuoco, amministratore) ha accesso a viste e funzionalità diverse, gestite tramite **guardie di routing** e controllo dei ruoli.
 
-- **Frontend (Angular)**: interfaccia utente con componenti dedicati ai diversi attori del sistema.
-- **Backend (Spring Boot)**: logica applicativa esposta tramite **API RESTful**.
-- **Database (PostgreSQL)**: gestione persistente delle informazioni (utenti, ordini, piatti, recensioni).
+#### Backend
 
-La comunicazione tra frontend e backend avviene tramite **HTTP**: Angular invia richieste (GET, POST, PUT, DELETE) e riceve risposte in formato **JSON**. Il backend si occupa di elaborare la logica e interagire con il database, restituendo le risposte richieste dal client.
+La logica applicativa è stata implementata con **Spring Boot**. Il progetto è suddiviso in pacchetti per controller, servizi e repository.
+
+#### Database
+
+Per la persistenza dei dati è stato utilizzato **PostgreSQL**, strutturato in tabelle relazionali: *utenti*, *menu*, *ordini*, *dettagli ordini*, *recensioni*. Le entità sono modellate in Java tramite **JPA**. Le operazioni CRUD interagiscono direttamente con queste entità attraverso le API.
+
+## Dettagli implementativi
+
+**Struttura dei pacchetti (Spring Boot)**
+
+Il backend ha come package principale `com.kristian.gestione_ristorante` che contiene al suo interno i seguenti sottopacchetti: 
+
+- **controller**: ospita tutti i controller REST, responsabili della gestione delle richieste HTTP in entrata. Ogni controller (ad esempio `MenuController`, `OrdineController`, `UtenteController`, ecc.) espone endpoint per l’accesso alle rispettive funzionalità.
+- **service**: contiene la logica di business. I service, come `MenuService` o `OrdineService`, fungono da intermediari tra i controller e il livello di persistenza, delegando le operazioni più complesse.
+- **repository**: implementa l’accesso al database tramite l’interfaccia `JpaRepository` di Spring Data. Ogni entità ha il proprio repository dedicato, facilitando le operazioni CRUD.
+- **model**: include le entità JPA che mappano le tabelle del database (`Ordine`, `Utente`, `Menu`, ecc.), rappresentando il dominio dell’applicazione.
+- **dto**: definisce oggetti intermedi per il trasferimento dei dati tra frontend e backend, separando il modello interno dall’interfaccia pubblica esposta tramite API.
+- **GestioneRistoranteApplication.java**: rappresenta il punto di avvio dell’applicazione Spring Boot.
+
+**Routing e componenti (Angular)**
+
+Il frontend è sviluppato in **Angular** e suddiviso in tre moduli principali: `admin`, `cliente` e `cuoco`, ognuno con un proprio routing dedicato. Questo approccio modulare consente di separare le funzionalità in base al ruolo dell’utente.
+
+- Il modulo `admin` include componenti per la gestione dei piatti (`gestione-piatti`), la visualizzazione delle statistiche (`statistiche`), la gestione utenti e la dashboard amministrativa.
+- Il modulo `cliente` consente al cliente di consultare il menu, ordinare i piatti e lasciare recensioni tramite i  componenti dedicati.
+- Il modulo `cuoco` fornisce un’interfaccia per la visualizzazione e gestione degli ordini in preparazione.
+- La componente `login` gestisce l'autenticazione degli utenti.
+- I file `app.routes.ts` e i `routing.module.ts` per ogni modulo gestiscono in modo chiaro e modulare la navigazione tra le pagine, con percorsi protetti in base al ruolo dell’utente.
+
+**Gestione degli ordini**
+
+L’utente cliente può creare un ordine selezionando piatti dal menu. Ogni ordine può contenere uno o più elementi, rappresentati tramite l’entità `DettaglioOrdine`, che funge da tabella ponte tra `Ordine` e `Menu`.
+Il backend espone endpoint REST per creare, leggere e aggiornare gli ordini (`OrdineController`, `DettaglioOrdineController`) e calcola automaticamente il totale in base ai piatti selezionati.
+ Nel frontend, il componente `ordini.component.ts` per cliente consente l’interazione con il carrello e la conferma dell’ordine, mentre il modulo `cuoco` visualizza gli ordini in preparazione, aggiornandone lo stato.
+
+**Gestione delle recensioni**
+
+Dopo aver completato un ordine, il cliente può lasciare una recensione. Il backend gestisce questa funzionalità tramite il `RecensioneController` e il `RecensioneService`, mentre nel frontend è presente un componente dedicato (`recensione.component.ts`) all’interno del modulo `cliente`.
+ Ogni recensione è associata a un utente e a un piatto, consentendo così agli amministratori di raccogliere feedback utili per il miglioramento dell’offerta culinaria.
+
+**Operazioni CRUD per l’amministratore**
+
+L’amministratore ha accesso a un pannello di gestione completo, accessibile nel modulo `admin`. Attraverso componenti come `gestione-piatti.component.ts` e `utenti.component.ts`, è possibile:
+
+- Aggiungere, modificare e rimuovere piatti dal menu;
+- Gestire gli utenti registrati e modificarne ruoli o autorizzazioni;
+- Visualizzare statistiche aggregate relative agli ordini e alle recensioni nella dashboard (`statistiche.component.ts`).
+
+Dal lato backend, le operazioni CRUD sono gestite da controller come `MenuController` e `UtenteController`, con l’ausilio dei rispettivi service e repository.
+
+## Design pattern
 
 ### Modello MVC nel backend
 
@@ -82,8 +95,6 @@ Il pattern architetturale predominante in questo progetto è il **Model-View-Con
 - **Model**: rappresenta il livello dei dati. In questo progetto, il Model è costituito dalle entità JPA (`Utente`, `Ordine`, `Menu`, `Recensione`, ecc.), che mappano le tabelle del database PostgreSQL. Queste entità riflettono il dominio dell’applicazione e vengono utilizzate sia nei servizi che nei repository.
 - **View**: è rappresentata nel frontend Angular, dove ogni componente ha associati un template HTML e uno stile SCSS. La View è responsabile della presentazione dei dati e dell’interazione con l’utente, ma non contiene logica di business.
 - **Controller**: nel backend, i controller Spring (ad esempio `OrdineController`, `MenuController`) ricevono le richieste HTTP, ne interpretano il contenuto e delegano l’esecuzione delle operazioni al livello di servizio. Questa separazione consente di isolare la logica di routing dalla logica di business, migliorando la manutenibilità del codice.
-
-L’utilizzo del pattern MVC ha consentito una chiara suddivisione delle responsabilità, facilitando l’estensione futura del sistema e l’integrazione di nuove funzionalità (come, ad esempio, la gestione di notifiche o un sistema di pagamento).
 
 ### **Repository Pattern**
 
@@ -99,7 +110,7 @@ Ad esempio, `OrdineService` gestisce tutto ciò che riguarda l'elaborazione di u
 
 L'utilizzo del service layer permette di utilizzare le funzionalità di un service da più controller poichè viene separata la logica di business e consente di apportare modifiche senza toccare il controller o il repository. 
 
-### **Singleton (implicitamente)**
+### **Singleton**
 
 Molti dei **bean di Spring** (come i service) sono implementati come **singleton**, ovvero viene creata un’unica istanza condivisa durante tutto il ciclo di vita dell’applicazione.
 
@@ -133,14 +144,13 @@ Ad esempio, quando il cuoco aggiorna lo stato di un ordine, il client riceve la 
 
 **Comunicazione client-server**
 
-La comunicazione client-server avviene tramite **API REST**, usando i principali metodi HTTP:
+La comunicazione client-server avviene tramite **API REST**, usando i principali metodi HTTP. Le risposte sono tutte nel formato **JSON**.
 
-- `GET` per recuperare dati (es. lista piatti)
-- `POST` per creare risorse (es. un nuovo ordine)
-- `PUT` per aggiornare risorse (es. stato ordine)
-- `DELETE` per eliminare risorse (es. un piatto dal menu)
+## Dettagli implementativi
 
-Le risposte sono tutte nel formato **JSON**, con struttura coerente e semplificata per facilitare il parsing nel frontend.
+
+
+---
 
 ## Modellazione del dominio
 
@@ -189,52 +199,7 @@ Il database è progettato secondo un modello relazionale, con vincoli di **integ
 
 ![Diagramma ER](img/ER_2.png)
 
-## Dettagli implementativi
 
-**Struttura dei pacchetti (Spring Boot)**
-
-Il backend dell’applicazione è sviluppato utilizzando **Spring Boot** e segue una suddivisione modulare e ben organizzata in package che riflettono le diverse responsabilità dell’applicazione.
- Il package principale `com.kristian.gestione_ristorante` contiene al suo interno i seguenti sottopacchetti:
-
-- **controller**: ospita tutti i controller REST, responsabili della gestione delle richieste HTTP in entrata. Ogni controller (ad esempio `MenuController`, `OrdineController`, `UtenteController`, ecc.) espone endpoint per l’accesso alle rispettive funzionalità.
-- **service**: contiene la logica di business. I service, come `MenuService` o `OrdineService`, fungono da intermediari tra i controller e il livello di persistenza, delegando le operazioni più complesse.
-- **repository**: implementa l’accesso al database tramite l’interfaccia `JpaRepository` di Spring Data. Ogni entità ha il proprio repository dedicato, facilitando le operazioni CRUD.
-- **model**: include le entità JPA che mappano le tabelle del database (`Ordine`, `Utente`, `Menu`, ecc.), rappresentando il dominio dell’applicazione.
-- **dto**: definisce oggetti intermedi per il trasferimento dei dati tra frontend e backend, separando il modello interno dall’interfaccia pubblica esposta tramite API.
-- **GestioneRistoranteApplication.java**: rappresenta il punto di avvio dell’applicazione Spring Boot.
-
-**Routing e componenti (Angular)**
-
-Il frontend è sviluppato in **Angular** e suddiviso in tre moduli principali: `admin`, `cliente` e `cuoco`, ognuno con un proprio routing dedicato. Questo approccio modulare consente di separare le funzionalità in base al ruolo dell’utente.
-
-- Il modulo `admin` include componenti per la gestione dei piatti (`gestione-piatti`), la visualizzazione delle statistiche (`statistiche`), la gestione utenti e la dashboard amministrativa.
-- Il modulo `cliente` consente al cliente di consultare il menu, ordinare i piatti e lasciare recensioni tramite componenti dedicati.
-- Il modulo `cuoco` fornisce un’interfaccia semplice e funzionale per la visualizzazione e gestione degli ordini in preparazione.
-- La componente `login` gestisce l'autenticazione degli utenti.
-- I file `app.routes.ts` e i `routing.module.ts` per ogni modulo gestiscono in modo chiaro e modulare la navigazione tra le pagine, con percorsi protetti in base al ruolo dell’utente.
-
-L’interfaccia è **reattiva e responsive**, progettata per adattarsi a diversi dispositivi e ruoli, grazie all’uso mirato di `SCSS` e a un design strutturato per migliorare l’esperienza utente.
-
-**Gestione degli ordini**
-
-La gestione degli ordini è una delle funzionalità chiave del sistema. L’utente cliente può creare un ordine selezionando piatti dal menu. Ogni ordine può contenere uno o più elementi, rappresentati tramite l’entità `DettaglioOrdine`, che funge da tabella ponte tra `Ordine` e `Menu`.
- Il backend espone endpoint REST per creare, leggere e aggiornare gli ordini (`OrdineController`, `DettaglioOrdineController`) e calcola automaticamente il totale in base ai piatti selezionati.
- Nel frontend, il componente `ordini.component.ts` per cliente consente l’interazione con il carrello e la conferma dell’ordine, mentre il modulo `cuoco` visualizza gli ordini in preparazione, aggiornandone lo stato.
-
-**Gestione delle recensioni**
-
-Dopo aver completato un ordine, il cliente può lasciare una recensione. Il backend gestisce questa funzionalità tramite il `RecensioneController` e il `RecensioneService`, mentre nel frontend è presente un componente dedicato (`recensione.component.ts`) all’interno del modulo `cliente`.
- Ogni recensione è associata a un utente e a un piatto, consentendo così agli amministratori di raccogliere feedback utili per il miglioramento dell’offerta culinaria.
-
-**Operazioni CRUD per l’amministratore**
-
-L’amministratore ha accesso a un pannello di gestione completo, accessibile nel modulo `admin`. Attraverso componenti come `gestione-piatti.component.ts` e `utenti.component.ts`, è possibile:
-
-- Aggiungere, modificare e rimuovere piatti dal menu;
-- Gestire gli utenti registrati e modificarne ruoli o autorizzazioni;
-- Visualizzare statistiche aggregate relative agli ordini e alle recensioni nella dashboard (`statistiche.component.ts`).
-
-Dal lato backend, le operazioni CRUD sono gestite da controller come `MenuController` e `UtenteController`, con l’ausilio dei rispettivi service e repository.
 
 
 
