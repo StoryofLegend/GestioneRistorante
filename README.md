@@ -77,11 +77,41 @@ La comunicazione tra frontend e backend avviene tramite **HTTP**: Angular invia 
 
 ### Modello MVC nel backend
 
-Il backend implementa l’architettura **Model–View–Controller (MVC)**, in cui ogni responsabilità è chiaramente separata:
+Il pattern architetturale predominante in questo progetto è il **Model-View-Controller**, applicato soprattutto nel backend sviluppato con **Spring Boot**, ma anche in parte nel frontend Angular (con una separazione tra componenti, template e servizi).
 
-- **Controller**: riceve e gestisce le richieste HTTP, delegandole ai service.
-- **Service**: contiene la logica applicativa, come la validazione, l’autenticazione, la gestione degli ordini.
-- **Repository**: interfaccia diretta con il database tramite Spring Data JPA.
+- **Model**: rappresenta il livello dei dati. In questo progetto, il Model è costituito dalle entità JPA (`Utente`, `Ordine`, `Menu`, `Recensione`, ecc.), che mappano le tabelle del database PostgreSQL. Queste entità riflettono il dominio dell’applicazione e vengono utilizzate sia nei servizi che nei repository.
+- **View**: è rappresentata nel frontend Angular, dove ogni componente ha associati un template HTML e uno stile SCSS. La View è responsabile della presentazione dei dati e dell’interazione con l’utente, ma non contiene logica di business.
+- **Controller**: nel backend, i controller Spring (ad esempio `OrdineController`, `MenuController`) ricevono le richieste HTTP, ne interpretano il contenuto e delegano l’esecuzione delle operazioni al livello di servizio. Questa separazione consente di isolare la logica di routing dalla logica di business, migliorando la manutenibilità del codice.
+
+L’utilizzo del pattern MVC ha consentito una chiara suddivisione delle responsabilità, facilitando l’estensione futura del sistema e l’integrazione di nuove funzionalità (come, ad esempio, la gestione di notifiche o un sistema di pagamento).
+
+### **Repository Pattern**
+
+Il Repository Pattern è stato adottato nel backend tramite l’utilizzo delle **interfacce `JpaRepository`** di Spring Data. Questo pattern ha il compito di **astrarre l’accesso ai dati**, nascondendo la complessità dell’interazione diretta con il database.
+
+Ogni entità (`Menu`, `Ordine`, `Utente`) ha un corrispondente repository (`MenuRepository`, `OrdineRepository`) che espone metodi per le operazioni CRUD (Create, Read, Update, Delete) e query personalizzate. Questo pattern permette di avere sia query semplici che sono generate automaticamente da Spring Data sia query più complesse.
+
+### **Service Layer Pattern**
+
+Un altro pattern importante adottato è il **Service Layer**, che prevede la creazione di una classe dedicata per gestire la **logica applicativa**.
+
+Ad esempio, `OrdineService` gestisce tutto ciò che riguarda l'elaborazione di un ordine: controlla se l’utente è valido, se i piatti richiesti sono disponibili, calcola il totale, aggiorna lo stato dell’ordine e lo salva. Questo strato è il cuore dell'applicazione e rappresenta un livello intermedio tra i controller e i repository.
+
+L'utilizzo del service layer permette di utilizzare le funzionalità di un service da più controller poichè viene separata la logica di business e consente di apportare modifiche senza toccare il controller o il repository. 
+
+### **Singleton (implicitamente)**
+
+Molti dei **bean di Spring** (come i service) sono implementati come **singleton**, ovvero viene creata un’unica istanza condivisa durante tutto il ciclo di vita dell’applicazione.
+
+### **Observer Pattern (nel frontend con Angular)**
+
+Nel frontend, Angular sfrutta l’**Observer Pattern**. Questo meccanismo è utilizzato per:
+
+- Rimanere in ascolto di cambiamenti nei dati.
+- Reagire a eventi asincroni (come risposte HTTP).
+- Aggiornare dinamicamente l’interfaccia utente senza ricaricare l’intera pagina.
+
+Ad esempio, quando il cuoco aggiorna lo stato di un ordine, il client riceve la nuova versione dei dati e aggiorna automaticamente la vista.
 
 #### Esempio di flusso dati
 
