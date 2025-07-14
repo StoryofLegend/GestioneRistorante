@@ -163,7 +163,7 @@ Il database è progettato secondo un modello relazionale, con vincoli di **integ
 
   - Include un vincolo CHECK per assicurare che la valutazione sia tra 1 e 5.
 
-![](/home/kristiankovacev/Documents/Magistrale/ProcessiSviluppoSoftware/Assignment3/MVC_GestioneRistorante/img/ER_2.png)
+![Diagramma ER](img/ER_diagram.png)
 
 ## Dettagli implementativi
 
