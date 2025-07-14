@@ -114,16 +114,6 @@ L'utilizzo del service layer permette di utilizzare le funzionalità di un servi
 
 Molti dei **bean di Spring** (come i service) sono implementati come **singleton**, ovvero viene creata un’unica istanza condivisa durante tutto il ciclo di vita dell’applicazione.
 
-### **Observer Pattern (nel frontend con Angular)**
-
-Nel frontend, Angular sfrutta l’**Observer Pattern**. Questo meccanismo è utilizzato per:
-
-- Rimanere in ascolto di cambiamenti nei dati.
-- Reagire a eventi asincroni (come risposte HTTP).
-- Aggiornare dinamicamente l’interfaccia utente senza ricaricare l’intera pagina.
-
-Ad esempio, quando il cuoco aggiorna lo stato di un ordine, il client riceve la nuova versione dei dati e aggiorna automaticamente la vista.
-
 #### Esempio di flusso dati
 
 1. Il client Angular invia una richiesta POST all’endpoint `/ordini`.
