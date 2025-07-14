@@ -122,8 +122,48 @@ Use Case Diagram (per ogni tipo di utente)
 
 ### **Descrizione delle entità e relazioni (ER)**
 
-- Struttura del database relazionale (PostgreSQL)
-- Diagramma ER
+Il database è progettato secondo un modello relazionale, con vincoli di **integrità referenziale** e chiavi primarie e esterne.  Le entità principali riflettono gli attori e gli oggetti del dominio dell’applicazione:
+
+- **utente**
+
+  - Contiene le informazioni degli utenti registrati (cliente, cuoco, amministratore).
+
+  - Campi chiave: `id`, `nome_utente`, `email`, `password`, `ruolo`, `data_creazione`.
+
+  - `ruolo` determina il comportamento dell’utente nel sistema.
+
+- **menu**
+
+  - Rappresenta i piatti disponibili nel ristorante.
+
+  - Campi chiave: `id`, `nome_piatto`, `descrizione`, `prezzo`, `disponibile`.
+
+  - `nome_piatto` è unico, evitando duplicazioni.
+
+- **ordine**
+
+  - Rappresenta un ordine fatto da un cliente.
+
+  - Campi chiave: `id`, `id_cliente`, `stato_ordine`, `data_creazione`, `data_aggiornamento`.
+
+  - Collegato a `utente` tramite `id_cliente`.
+
+- **dettaglio_ordine**
+
+  - Associa un ordine a uno o più piatti del menu, specificando la quantità e il prezzo.
+
+  - Campi chiave: `id`, `id_ordine`, `id_menu`, `quantita`, `prezzo`.
+  - Collega `ordine` e `menu` (molti-a-molti attraverso questa entità).
+
+- **recensione**
+
+  - Permette ai clienti di valutare i piatti ordinati.
+
+  - Campi chiave: `id`, `id_cliente`, `id_menu`, `valutazione`, `commento`, `data_creazione`.
+
+  - Include un vincolo CHECK per assicurare che la valutazione sia tra 1 e 5.
+
+![](/home/kristiankovacev/Documents/Magistrale/ProcessiSviluppoSoftware/Assignment3/MVC_GestioneRistorante/img/ER_2.png)
 
 ## Dettagli implementativi
 
