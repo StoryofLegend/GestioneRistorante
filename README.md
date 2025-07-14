@@ -144,12 +144,6 @@ Le risposte sono tutte nel formato **JSON**, con struttura coerente e semplifica
 
 ## Modellazione del dominio
 
-### Diagrammi UML 
-
-Class Diagram (Entità principali: Ordine, Piatto, Utente, Recensione, ecc.)
-
-Use Case Diagram (per ogni tipo di utente)
-
 ### **Descrizione delle entità e relazioni (ER)**
 
 Il database è progettato secondo un modello relazionale, con vincoli di **integrità referenziale** e chiavi primarie e esterne.  Le entità principali riflettono gli attori e gli oggetti del dominio dell’applicazione:
